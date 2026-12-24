@@ -1,0 +1,46 @@
+name: Update panels
+
+on:
+  schedule:
+    - cron: '23 4 * * *' # once a day, away from the busy start of the hour
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update-panels
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # commit the new pictures to this repository, nothing else
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Test
+        run: node --test
+
+      - name: Draw the panels
+        id: draw
+        continue-on-error: true # what worked is still saved below
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # public data only; raises the rate limit
+        run: node src/build.mjs
+
+      - name: Save what changed
+        run: |
+          if [ -z "$(git status --porcelain -- assets)" ]; then echo 'Nothing changed'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets
+          git commit -m 'chore: update panels'
+          git push
+
+      - name: Report a failed panel
+        if: steps.draw.outcome == 'failure'
+        run: |
+          echo '::error::A panel could not be updated. Its last good picture stays. See the step "Draw the panels".'
+          exit 1
