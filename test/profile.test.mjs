@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { build } from '../src/build.mjs';
 import { CASES } from '../src/cards.mjs';
 import { client, parseCalendar } from '../src/data.mjs';
-import { calendar, languages, pulls } from '../src/panels.mjs';
+import { TOOLS, calendar, languages, pulls } from '../src/panels.mjs';
 import { G } from '../src/style.mjs';
 
 const page = (counts, said) => {
@@ -101,6 +101,10 @@ test('the README shows only files that exist, each with alt text', async () => {
   const md = await readFile(new URL('../README.md', import.meta.url), 'utf8'), files = new Set(await readdir(new URL('../assets', import.meta.url)));
   for (const [, f] of md.matchAll(/(?:src|srcset)="assets\/([^"]+)"/g)) assert.ok(files.has(f), f);
   for (const [img] of md.matchAll(/<img [^>]+>/g)) assert.match(img, /alt="[^"]{4,}"/);
+});
+test('the README names the same tools as the picture', async () => {
+  const md = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+  assert.ok(md.includes(`src="assets/tools.svg" width="100%" alt="${TOOLS.join(', ')}"`));
 });
 test('U stands on a wide flat foot and V on a point', () => {
   const foot = d => { const xs = []; let x = 0, y = 0; for (const [, c, a] of d.matchAll(/([MLHV])([-\d. ]*)/g)) { const n = a.trim().split(/ +/).map(Number); if (c === 'H') x = n[0]; else if (c === 'V') y = n[0]; else [x, y] = n; if (y === 100) xs.push(x) } return Math.max(...xs) - Math.min(...xs) };

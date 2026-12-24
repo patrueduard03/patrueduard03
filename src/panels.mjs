@@ -97,7 +97,12 @@ export function languages(list, hidden) {
 }
 
 // Tools hang on a rail and sway a little.
-const TOOLS = ['Python', 'C++', 'FastAPI', 'Flask', 'Spark', 'Dask', 'Cassandra', 'CatBoost', 'OpenMP', 'MPI', 'Docker'];
+// Used in public projects, or in at least two of all my projects. General names only.
+export const TOOLS = [
+  'TypeScript', 'React', 'Next.js', 'Tailwind', 'Supabase', 'Vite', 'C#',
+  'Python', 'Pandas', 'NumPy', 'Scikit-learn', 'Spark', 'Dask', 'DuckDB', 'CatBoost',
+  'FastAPI', 'Flask', 'Cassandra', 'C++', 'OpenMP', 'MPI', 'Docker', 'GitHub Actions',
+];
 export function tools(phone) {
   const W = phone ? 640 : 1280, size = 13, gap = 14, pad = 15, R = random(21);
   // Spread the tags evenly, so no row ends up with a single one.
@@ -105,9 +110,9 @@ export function tools(phone) {
   let at = 0; for (const t of tags) { rows[Math.min(count - 1, Math.floor((at + t[1] / 2) / all * count))].push(t); at += t[1] + gap }
   const rowH = 108, H = rows.length * rowH + 30; let b = '';
   rows.forEach((r, j) => {
-    const y = 32 + j * rowH, full = r.reduce((a, [, w]) => a + w + gap, -gap); let x = (W - full) / 2;
+    const y = 32 + j * rowH, tagsW = r.reduce((a, [, w]) => a + w, 0), g = Math.min(48, (W - 72 - tagsW) / (r.length - 1 || 1)), full = tagsW + g * (r.length - 1); let x = (W - full) / 2;
     b += `<path d="M24 ${y}H${W - 24}" stroke="${C.fog}" stroke-opacity=".4" stroke-width="2"/>`;
-    for (const [t, w] of r) { const drop = n0(R(22, 44)), cx = n1(x + w / 2); b += `<g class="sw" style="transform-origin:${cx}px ${y}px;animation-duration:${n1(R(4.5, 7))}s;animation-delay:-${n1(R(0, 7))}s"><path d="M${cx} ${y}v${drop}" stroke="${C.fog}" stroke-opacity=".5"/><circle cx="${cx}" cy="${y}" r="3" fill="${C.am}"/><path d="M${n1(x + 8)} ${y + drop}h${n1(w - 16)}l8 8v20l-8 8h${n1(16 - w)}l-8 -8v-20z" fill="${C.n2}" stroke="${C.fog}" stroke-opacity=".45"/>${label(t, x + pad, y + drop + 24.5, size, C.text, { track: 28 })}</g>`; x += w + gap }
+    for (const [t, w] of r) { const drop = n0(R(22, 44)), cx = n1(x + w / 2); b += `<g class="sw" style="transform-origin:${cx}px ${y}px;animation-duration:${n1(R(4.5, 7))}s;animation-delay:-${n1(R(0, 7))}s"><path d="M${cx} ${y}v${drop}" stroke="${C.fog}" stroke-opacity=".5"/><circle cx="${cx}" cy="${y}" r="3" fill="${C.am}"/><path d="M${n1(x + 8)} ${y + drop}h${n1(w - 16)}l8 8v20l-8 8h${n1(16 - w)}l-8 -8v-20z" fill="${C.n2}" stroke="${C.fog}" stroke-opacity=".45"/>${label(t, x + pad, y + drop + 24.5, size, C.text, { track: 28 })}</g>`; x += w + g }
   });
   return svg({ w: W, h: H, r: phone ? 16 : 18, title: 'Tools', desc: TOOLS.join(', '), defs: BG, css: `.sw{animation:sw 6s ${SINE} infinite alternate}@keyframes sw{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}`, body: `<rect width="${W}" height="${H}" fill="url(#cb)"/>${b}` });
 }

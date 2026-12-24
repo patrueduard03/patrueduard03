@@ -57,7 +57,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 640px)" srcset="assets/tools-phone.svg">
-    <img src="assets/tools.svg" width="100%" alt="Python, C++, FastAPI, Flask, Spark, Dask, Cassandra, CatBoost, OpenMP, MPI, Docker">
+    <img src="assets/tools.svg" width="100%" alt="TypeScript, React, Next.js, Tailwind, Supabase, Vite, C#, Python, Pandas, NumPy, Scikit-learn, Spark, Dask, DuckDB, CatBoost, FastAPI, Flask, Cassandra, C++, OpenMP, MPI, Docker, GitHub Actions">
   </picture>
 </p>
 

@@ -28,6 +28,10 @@ Every day is a window, and every month has a bar with its total under it. The br
 
 The public part updates every day. The private part was counted once, on 2026-12-24: only the total size per language, with everything small under "Other". It holds no names and changes only when I count again.
 
+## Tools
+
+A fixed list from my public and private projects, checked on 2026-12-24. A tool from private work is listed only when at least two projects use it and its name says nothing about a project.
+
 ## The signature
 
 The lit edge of the cave ceiling is the last year, oldest week on the left. Each week is one spike. More activity makes it longer. A water drop falls from the busiest week.
