@@ -44,7 +44,7 @@
 
 <p align="center">
   <a href="https://github.com/search?q=author%3Apatrueduard03+is%3Apr&type=pullrequests"><img src="assets/pulls.svg" width="418" alt="My public pull requests. Opens the full list."></a>
-  <a href="https://github.com/patrueduard03?tab=repositories&type=source"><img src="assets/languages.svg" width="418" alt="Languages in my own public repositories. Opens the repository list."></a>
+  <a href="https://github.com/patrueduard03?tab=repositories&type=source"><img src="assets/languages.svg" width="418" alt="Languages in my own public and private repositories. Opens the repository list."></a>
 </p>
 
 <h3>

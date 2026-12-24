@@ -17,7 +17,7 @@ export async function build(gh, dir) {
     hero: async () => { const [c, a] = [await gh.calendar(), await gh.account()]; return { 'hero.svg': hero(c.perWeek, a.since), 'hero-phone.svg': heroPhone(c.perWeek, a.since) } },
     calendar: async () => { const c = await gh.calendar(); return { 'calendar.svg': calendar(c, false), 'calendar-phone.svg': calendar(c, true) } },
     pulls: async () => ({ 'pulls.svg': pulls(await gh.pulls(), await gh.commits()) }),
-    languages: async () => ({ 'languages.svg': languages(await gh.languages(), (await gh.repos()).length) }),
+    languages: async () => ({ 'languages.svg': languages(await gh.languages(), JSON.parse(await readFile(new URL('private-languages.json', import.meta.url), 'utf8'))) }),
     cases: async () => {
       const repos = await gh.repos();
       return Object.fromEntries(CASES.map((c, i) => {

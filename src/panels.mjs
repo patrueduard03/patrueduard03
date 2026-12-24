@@ -75,8 +75,14 @@ export function pulls({ total, items }, commits) {
 }
 
 // Size on disk by language, top five and the rest. One hue: the label carries the name.
-export function languages(list, repoCount) {
-  const W = 640, H = 400, sum = list.reduce((a, l) => a + l.bytes, 0), top = list.slice(0, 5), rest = sum - top.reduce((a, l) => a + l.bytes, 0);
+// The public part is read every day. The private part is a fixed total per language, without any names.
+export function languages(list, hidden) {
+  const add = { ...hidden.bytes }; let rest = add.Other ?? 0; delete add.Other;
+  for (const l of list) add[l.name] = (add[l.name] ?? 0) + l.bytes;
+  if (![rest, ...Object.values(add)].every(v => Number.isFinite(v) && v >= 0)) throw new Error('A language total is not a number');
+  const named = Object.entries(add).map(([name, bytes]) => ({ name, bytes })).sort((a, b) => b.bytes - a.bytes), top = named.slice(0, 5);
+  rest += named.slice(5).reduce((a, l) => a + l.bytes, 0);
+  const W = 640, H = 400, sum = rest + top.reduce((a, l) => a + l.bytes, 0);
   const rows = rest ? [...top, { name: 'Other', bytes: rest }] : top, max = Math.max(...rows.map(r => r.bytes)), x = 268, bw = W - x - 108; let b = '';
   const pct = v => v / sum < .01 ? 'under 1%' : `${n0(v / sum * 100)}%`;
   rows.forEach((r, i) => {
@@ -84,9 +90,9 @@ export function languages(list, repoCount) {
     b += `${label(clip(r.name, 17), 36, y + 6, 13, C.text, { track: 28 })}<path d="M${x} ${y}h${bw}" stroke="${C.n3}" stroke-width="2"/><path class="ba" style="animation-delay:${n2(.3 + i * .09)}s" d="M${x} ${y - 5}h${n1(w - 5)}l5 5l-5 5h${n1(5 - w)}z" fill="${r.name === 'Other' ? C.n4 : C.am}"/>${label(pct(r.bytes), W - 36, y + 6, 13, C.text, { end: true, track: 28 })}`;
   });
   return svg({
-    w: W, h: H, r: 16, title: 'Languages', desc: `Share of code size in ${repoCount} own public repositories: ${rows.map(r => `${r.name} ${pct(r.bytes)}`).join(', ')}.`, defs: BG,
+    w: W, h: H, r: 16, title: 'Languages', desc: `Share of code size in my own public and private repositories: ${rows.map(r => `${r.name} ${pct(r.bytes)}`).join(', ')}. Private part counted on ${hidden.counted}.`, defs: BG,
     css: `.ba{transform-origin:${x}px 0;animation:ba 1.6s ${OUT} both}@keyframes ba{from{transform:scaleX(0)}}`,
-    body: `<rect width="${W}" height="${H}" fill="url(#cb)"/>${label('languages', 36, 62, 22, C.white, { w: 10 })}${label(`share of code size, ${repoCount} own public repos`, 36, 92, 11, C.mute)}${b}`,
+    body: `<rect width="${W}" height="${H}" fill="url(#cb)"/>${label('languages', 36, 62, 22, C.white, { w: 10 })}${label('share of code size, public and private repos', 36, 92, 11, C.mute)}${b}`,
   });
 }
 

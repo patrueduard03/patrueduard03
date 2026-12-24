@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { build } from '../src/build.mjs';
 import { CASES } from '../src/cards.mjs';
 import { client, parseCalendar } from '../src/data.mjs';
-import { calendar, pulls } from '../src/panels.mjs';
+import { calendar, languages, pulls } from '../src/panels.mjs';
 import { G } from '../src/style.mjs';
 
 const page = (counts, said) => {
@@ -79,6 +79,16 @@ for (const [name, broken, file, other] of [
 test('the same data gives the same files', async () => {
   const [a, b] = [await mkdtemp(join(tmpdir(), 'p-')), await mkdtemp(join(tmpdir(), 'p-'))]; await run(world(), a); await run(world(), b);
   for (const f of await readdir(a)) assert.equal(await readFile(join(a, f), 'utf8'), await readFile(join(b, f), 'utf8'), f);
+});
+test('public and private languages add up, and Other stays last', () => {
+  const s = languages([{ name: 'Python', bytes: 120 }, { name: 'C#', bytes: 50 }], { counted: '2026-01-01', bytes: { 'C#': 250, TypeScript: 80, Other: 500 } });
+  assert.match(s, /repositories: C# 30%, Python 12%, TypeScript 8%, Other 50%\./); assert.match(s, /href="#gha"/);
+  assert.throws(() => languages([{ name: 'Python', bytes: 1 }], { counted: 'x', bytes: { Go: '5' } }), /not a number/);
+});
+test('the private part holds a date and totals per language, nothing else', async () => {
+  const p = JSON.parse(await readFile(new URL('../src/private-languages.json', import.meta.url), 'utf8'));
+  assert.deepEqual(Object.keys(p), ['counted', 'bytes']); assert.match(p.counted, /^\d{4}-\d\d-\d\d$/);
+  assert.ok(Object.keys(p.bytes).length <= 8); for (const [k, v] of Object.entries(p.bytes)) { assert.match(k, /^[A-Z][A-Za-z#+ ]{0,17}$/); assert.ok(Number.isInteger(v)) }
 });
 test('titles from outside cannot add markup', () => {
   const s = pulls({ total: 1, items: [{ title: '</svg><script>x</script> é😀', repo: 'r', date: '2026-01-01', state: 'open' }] }, 7);

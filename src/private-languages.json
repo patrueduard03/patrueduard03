@@ -1,0 +1,13 @@
+{
+  "counted": "2026-12-24",
+  "bytes": {
+    "TypeScript": 6478000,
+    "Python": 3803000,
+    "TeX": 2339000,
+    "C#": 2104000,
+    "Jupyter Notebook": 1037000,
+    "HTML": 556000,
+    "JavaScript": 544000,
+    "Other": 1383000
+  }
+}

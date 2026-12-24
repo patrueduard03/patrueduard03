@@ -15,13 +15,18 @@ The page is `README.md`. It shows only pictures from `assets/`. A small script d
 |---|---|
 | Cave ceiling, My year | The contribution calendar that every visitor can see |
 | Commits, pull requests | GitHub search, public only |
-| Languages, card dates | My own public repositories, without forks |
+| Languages | My own public repositories, without forks, plus the fixed totals in `src/private-languages.json` |
+| Card dates | My own public repositories |
 
-The script never signs in as me. Private work can appear only as anonymous daily counts, and only when **"Private contributions"** is turned on in the GitHub profile settings ([what visitors then see](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference), verified: 2026-12-24). Turn it off and the counts go away with the next update.
+The script never signs in as me. Daily counts include private work only when **"Private contributions"** is turned on in the GitHub profile settings ([what visitors then see](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference), verified: 2026-12-24). Turn it off and the counts go away with the next update.
 
 ## My year
 
 Every day is a window, and every month has a bar with its total under it. The brightness compares a day with my other active days of the same year. The first and the last month are usually not full months.
+
+## Languages
+
+The public part updates every day. The private part was counted once, on 2026-12-24: only the total size per language, with everything small under "Other". It holds no names and changes only when I count again.
 
 ## The signature
 
